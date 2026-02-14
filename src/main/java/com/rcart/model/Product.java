@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Entity
@@ -83,6 +84,17 @@ public class Product {
 
 	public Integer getId() {
 		return id;
+	}
+
+
+	public Product(Integer id, String productName, String productCategory, Integer quantity, Date addedDate,
+			String dealerDetails) {
+		this.id = id;
+		this.productName = productName;
+		this.productCategory = productCategory;
+		this.quantity = quantity;
+		this.addedDate = addedDate;
+		this.dealerDetails = dealerDetails;
 	}
 	
 	

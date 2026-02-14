@@ -7,7 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.rcart.defination.ProductDefination;
+import com.rcart.exception.NoRecordFoundException;
 import com.rcart.exception.ProductBodyShouldNotBeNull;
+import com.rcart.exception.ProductIdShouldNotBeNull;
 import com.rcart.model.Product;
 import com.rcart.service.ProductService;
 
@@ -20,7 +22,8 @@ public class ProductController implements ProductDefination {
 	@Override
 	public ResponseEntity saveProduct(Product product) throws ProductBodyShouldNotBeNull
 	{
-		return new ResponseEntity(productService.saveProduct(product),HttpStatusCode.valueOf(200));
+		Product p=productService.saveProduct(product);
+		return new ResponseEntity(p,HttpStatusCode.valueOf(200));
 	}
 	
 	@Override
@@ -32,6 +35,19 @@ public class ProductController implements ProductDefination {
 	public ResponseEntity getProductByCategory(String category) throws ProductBodyShouldNotBeNull {
 		// TODO Auto-generated method stub
 		return new ResponseEntity(productService.getProductByCategory(category),HttpStatusCode.valueOf(200));
+	}
+
+	@Override
+	public ResponseEntity updateProduct(Integer id, Product p) throws ProductIdShouldNotBeNull,NoRecordFoundException
+	{
+		return new ResponseEntity(productService.updateProductById(id, p),HttpStatusCode.valueOf(200));
+	}
+
+	@Override
+	public ResponseEntity deleteById(Integer id) throws NoRecordFoundException {
+		
+		productService.deleteById(id);
+		return new ResponseEntity(HttpStatusCode.valueOf(204));
 	}
 	
 	
