@@ -27,6 +27,18 @@ public class Product {
 	
 	
 	private String dealerDetails;
+	
+	private Double price;
+
+
+	public Double getPrice() {
+		return price;
+	}
+
+
+	public void setPrice(Double price) {
+		this.price = price;
+	}
 
 
 	public String getProductName() {
@@ -88,14 +100,21 @@ public class Product {
 
 
 	public Product(Integer id, String productName, String productCategory, Integer quantity, Date addedDate,
-			String dealerDetails) {
+			String dealerDetails,Double price) {
 		this.id = id;
 		this.productName = productName;
 		this.productCategory = productCategory;
 		this.quantity = quantity;
 		this.addedDate = addedDate;
 		this.dealerDetails = dealerDetails;
+		this.price=price;
 	}
+
+
+	public Product() {
+		super();
+	}
+	
 	
 	
 	

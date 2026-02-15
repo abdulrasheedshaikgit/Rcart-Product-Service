@@ -30,7 +30,7 @@ public class ProductServiceTest {
 	
 	public Product setup() throws ProductBodyShouldNotBeNull
 	{
-		Product p=new Product(1,"Test Dealer","Test Dealer",5,new Date(),"Test Product");
+		Product p=new Product(1,"Test Dealer","Test Dealer",5,new Date(),"Test Product",685D);
 		return p;
 	}
 	
