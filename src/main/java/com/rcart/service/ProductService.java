@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import com.rcart.dto.ProductDTO;
 import com.rcart.exception.NoRecordFoundException;
 import com.rcart.exception.ProductBodyShouldNotBeNull;
 import com.rcart.exception.ProductIdShouldNotBeNull;
@@ -17,12 +18,14 @@ public class ProductService {
 	@Autowired
 	private ProductRepository productRepository;
 
-	public Product saveProduct(Product product) throws ProductBodyShouldNotBeNull{
-		if(product!=null)
+	public ProductDTO saveProduct(ProductDTO productDTO) throws ProductBodyShouldNotBeNull{
+		if(productDTO!=null)
 		{
+			Product product = convertProductDTOToProduct(productDTO);
 			if(product.getDealerDetails()!=null)
 			{
-				return productRepository.save(product);
+				Product receivedProduct = productRepository.save(product);
+				return convertProductToProductDTO(receivedProduct);
 			}
 			else
 			{
@@ -56,7 +59,7 @@ public class ProductService {
 			return productRepository.findProductByProductCategory(category);
 	}
 
-	public Product updateProductById(Integer id,Product product) throws ProductIdShouldNotBeNull,NoRecordFoundException
+	public ProductDTO updateProductById(Integer id,ProductDTO product) throws ProductIdShouldNotBeNull,NoRecordFoundException
 	{
 		if(id==null)
 		{
@@ -72,13 +75,13 @@ public class ProductService {
 			 else
 			 {
 				 Product p = productFromDb.get();
-				 p.setAddedDate(product.getAddedDate());
-				 p.setDealerDetails(product.getDealerDetails());
-				 p.setProductCategory(product.getProductCategory());
-				 p.setProductName(product.getProductName());
-				 p.setQuantity(product.getQuantity());
-				 return productRepository.save(p);
-			 }
+				 p.setAddedDate(product.addedDate());
+				 p.setDealerDetails(product.dealerDetails());
+				 p.setProductCategory(product.productCategory());
+				 p.setProductName(product.productName());
+				 p.setQuantity(product.quantity());
+				 Product updatedProduct = productRepository.save(p);
+				 return convertProductToProductDTO(updatedProduct);			 }
 		}
 	}
 	
@@ -92,5 +95,23 @@ public class ProductService {
 		else
 			throw new NoRecordFoundException("No Recors with id:"+id +" Present in DB");
 			
+	}
+	
+	public Product convertProductDTOToProduct(ProductDTO productDto)
+	{
+		Product p = new Product();
+		p.setProductName(productDto.productName());
+		p.setAddedDate(productDto.addedDate());
+		p.setDealerDetails(productDto.dealerDetails());
+		p.setPrice(productDto.price());
+		p.setProductCategory(productDto.productCategory());
+		p.setQuantity(productDto.quantity());
+		return p;
+		
+	}
+	public ProductDTO convertProductToProductDTO(Product product)
+	{
+		ProductDTO productDTO = new ProductDTO(product.getId(),product.getProductName(),product.getProductCategory(),product.getQuantity(),product.getAddedDate(),product.getDealerDetails(),product.getPrice());
+		return productDTO;
 	}
 }

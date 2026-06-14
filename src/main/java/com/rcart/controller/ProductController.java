@@ -1,12 +1,12 @@
 package com.rcart.controller;
 
-import org.apache.hc.core5.http.HttpStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.rcart.defination.ProductDefination;
+import com.rcart.dto.ProductDTO;
 import com.rcart.exception.NoRecordFoundException;
 import com.rcart.exception.ProductBodyShouldNotBeNull;
 import com.rcart.exception.ProductIdShouldNotBeNull;
@@ -20,9 +20,9 @@ public class ProductController implements ProductDefination {
 	private ProductService productService;
 	
 	@Override
-	public ResponseEntity saveProduct(Product product) throws ProductBodyShouldNotBeNull
+	public ResponseEntity saveProduct(ProductDTO product) throws ProductBodyShouldNotBeNull
 	{
-		Product p=productService.saveProduct(product);
+		ProductDTO p=productService.saveProduct(product);
 		return new ResponseEntity(p,HttpStatusCode.valueOf(200));
 	}
 	
@@ -38,7 +38,7 @@ public class ProductController implements ProductDefination {
 	}
 
 	@Override
-	public ResponseEntity updateProduct(Integer id, Product p) throws ProductIdShouldNotBeNull,NoRecordFoundException
+	public ResponseEntity updateProduct(Integer id, ProductDTO p) throws ProductIdShouldNotBeNull,NoRecordFoundException
 	{
 		return new ResponseEntity(productService.updateProductById(id, p),HttpStatusCode.valueOf(200));
 	}

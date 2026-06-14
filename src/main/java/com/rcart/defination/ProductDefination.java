@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.rcart.dto.ProductDTO;
 import com.rcart.exception.NoRecordFoundException;
 import com.rcart.exception.ProductBodyShouldNotBeNull;
 import com.rcart.exception.ProductIdShouldNotBeNull;
@@ -19,7 +20,7 @@ import com.rcart.model.Product;
 public interface ProductDefination {
 	
 	@PostMapping("/addProduct")
-	public ResponseEntity saveProduct(@RequestBody Product product) throws ProductBodyShouldNotBeNull;
+	public ResponseEntity saveProduct(@RequestBody ProductDTO product) throws ProductBodyShouldNotBeNull;
 	
 	@GetMapping("/getProduct/{id}")
 	public ResponseEntity getProductById(@PathVariable Integer id) throws ProductBodyShouldNotBeNull;
@@ -28,7 +29,7 @@ public interface ProductDefination {
 	public ResponseEntity getProductByCategory(@RequestParam(value = "category") String category )throws ProductBodyShouldNotBeNull;
 	
 	@PutMapping("/updateProduct/{id}")
-	public ResponseEntity updateProduct(@PathVariable("id") Integer id,@RequestBody Product p) throws ProductIdShouldNotBeNull,NoRecordFoundException;
+	public ResponseEntity updateProduct(@PathVariable("id") Integer id,@RequestBody ProductDTO p) throws ProductIdShouldNotBeNull,NoRecordFoundException;
 	
 	@DeleteMapping("/deleteById/{id}")
 	public ResponseEntity deleteById(@PathVariable("id") Integer id) throws NoRecordFoundException;

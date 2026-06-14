@@ -13,6 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.rcart.dto.ProductDTO;
 import com.rcart.exception.ProductBodyShouldNotBeNull;
 import com.rcart.model.Product;
 import com.rcart.repository.ProductRepository;
@@ -38,9 +39,9 @@ public class ProductServiceTest {
 	public void addProductTest() throws ProductBodyShouldNotBeNull {
 		Product p =setup();
 		when(productRepository.save(p)).thenReturn(p);
-		Product p1=productService.saveProduct(p);
+		ProductDTO p1=productService.saveProduct(productService.convertProductToProductDTO(p));
 		assertNotNull(p1);
-		assertEquals(p.getDealerDetails(), p1.getDealerDetails());
+		assertEquals(p.getDealerDetails(), p1.dealerDetails());
 
 	}
 	
